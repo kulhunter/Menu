@@ -1,1099 +1,677 @@
 <!DOCTYPE html>
-<html lang="es" class="h-full bg-slate-950 text-slate-100">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>DanTagle.cl | Dashboard Nutricional y Entrenamiento 2026</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plan Nutricional y Entrenamiento Personalizado</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- FontAwesome Icons -->
+    <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    colors: {
-                        brand: {
-                            50: '#f0f9ff',
-                            100: '#e0f2fe',
-                            400: '#38bdf8',
-                            500: '#0ea5e9',
-                            600: '#0284c7',
-                            700: '#0369a1',
-                            950: '#082f49',
-                        },
-                        fit: {
-                            prot: '#ec4899',
-                            carb: '#3b82f6',
-                            fat: '#eab308',
-                            kcal: '#10b981'
-                        }
-                    },
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                    }
-                }
-            }
-        }
-    </script>
+    <!-- Google Fonts Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <style>
-        /* Touch and mobile optimizations */
         body {
-            -webkit-tap-highlight-color: transparent;
-            user-select: none;
+            font-family: 'Inter', sans-serif;
+            background-color: #0f172a;
+            color: #f8fafc;
+            padding-bottom: 80px; /* Space for mobile nav */
         }
-        /* Custom scrollbar */
-        ::-webkit-scrollbar { width: 4px; height: 4px; }
-        ::-webkit-scrollbar-track { background: #090d16; }
-        ::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
-        
-        .no-scrollbar::-webkit-scrollbar { display: none; }
-        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-
-        .active-tab {
-            background-color: #0284c7 !important;
-            color: #ffffff !important;
-            box-shadow: 0 4px 12px rgba(2, 132, 199, 0.3);
+        .custom-scrollbar::-webkit-scrollbar {
+            height: 6px;
+            width: 6px;
         }
-
-        /* Mobile safe padding for bottom nav */
-        .pb-safe-nav {
-            padding-bottom: 5rem;
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #1e293b;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #334155;
+            border-radius: 3px;
+        }
+        .tab-btn.active {
+            background-color: #0284c7;
+            color: #ffffff;
+            border-color: #38bdf8;
+        }
+        .day-pill.active {
+            background-color: #38bdf8;
+            color: #0f172a;
+            font-weight: 700;
         }
     </style>
 </head>
-<body class="h-full flex flex-col font-sans bg-slate-950 text-slate-100 antialiased selection:bg-brand-500 selection:text-white pb-safe-nav">
+<body class="min-h-screen bg-slate-900 text-slate-100 antialiased selection:bg-sky-500 selection:text-white">
 
-    <!-- TOP APP HEADER -->
-    <header class="sticky top-0 z-40 bg-slate-900/95 backdrop-blur-md border-b border-slate-800/80 px-3 py-2.5">
-        <div class="max-w-5xl mx-auto flex items-center justify-between gap-2">
-            
-            <div class="flex items-center space-x-2.5">
-                <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-brand-600 to-emerald-500 flex items-center justify-center text-white font-black text-sm shadow-md shadow-brand-500/20 shrink-0">
-                    DT
-                </div>
-                <div>
-                    <h1 class="text-sm font-bold text-white leading-tight flex items-center gap-1.5">
-                        Daniel Tagle
-                        <span class="text-[10px] font-bold px-1.5 py-0.2 rounded bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">NFT №1</span>
-                    </h1>
-                    <p class="text-[11px] text-slate-400 truncate">Eduardo Manet, Maipú • 1.631 kcal</p>
-                </div>
+    <header class="sticky top-0 z-30 bg-slate-900/95 backdrop-blur border-b border-slate-800 px-4 py-3">
+        <div class="max-w-4xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-3">
+            <div>
+                <h1 class="text-xl font-bold text-sky-400 flex items-center gap-2">
+                    <i class="fa-solid fa-dumbbell text-sky-400"></i> Plan Nutricional & Fitness
+                </h1>
+                <p class="text-xs text-slate-400">Pauta NFT №1 • Target: 1.631 kcal (145g Prot / 166g Carb / 43g Fat)</p>
             </div>
-
-            <!-- MACROS CHIPS (COMPACT FOR MOBILE) -->
-            <div class="flex items-center gap-1.5 text-[11px] font-semibold">
-                <div class="bg-slate-800/90 border border-slate-700/60 rounded-lg px-2 py-1 flex items-center gap-1 text-emerald-400">
-                    <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-                    <span>1.631</span> <span class="hidden sm:inline text-slate-400">kcal</span>
-                </div>
-                <div class="bg-slate-800/90 border border-slate-700/60 rounded-lg px-2 py-1 flex items-center gap-1 text-pink-400">
-                    <span class="w-2 h-2 rounded-full bg-pink-400"></span>
-                    <span>145g</span> <span class="hidden sm:inline text-slate-400">P</span>
-                </div>
-                <div class="bg-slate-800/90 border border-slate-700/60 rounded-lg px-2 py-1 flex items-center gap-1 text-blue-400">
-                    <span class="w-2 h-2 rounded-full bg-blue-400"></span>
-                    <span>166g</span> <span class="hidden sm:inline text-slate-400">C</span>
-                </div>
-                <div class="bg-slate-800/90 border border-slate-700/60 rounded-lg px-2 py-1 flex items-center gap-1 text-amber-400">
-                    <span class="w-2 h-2 rounded-full bg-amber-400"></span>
-                    <span>43g</span> <span class="hidden sm:inline text-slate-400">G</span>
-                </div>
+            <!-- Quick Macro Badges -->
+            <div class="flex items-center gap-2 text-xs">
+                <span class="bg-slate-800 border border-pink-500/30 text-pink-400 px-2.5 py-1 rounded-full font-semibold">
+                    145g Prot
+                </span>
+                <span class="bg-slate-800 border border-sky-500/30 text-sky-400 px-2.5 py-1 rounded-full font-semibold">
+                    166g Carb
+                </span>
+                <span class="bg-slate-800 border border-amber-500/30 text-amber-400 px-2.5 py-1 rounded-full font-semibold">
+                    43g Fat
+                </span>
             </div>
-
         </div>
     </header>
 
-    <!-- MAIN CONTENT CONTAINER -->
-    <main class="flex-1 max-w-5xl w-full mx-auto p-3 sm:p-5 space-y-4">
+    <main class="max-w-4xl mx-auto px-4 py-6 space-y-6">
 
-        <!-- ================= TAB 1: DÍA A DÍA (PLAN COMPLETO LUN-DOM) ================= -->
-        <section id="tab-daily" class="tab-content space-y-4">
+        <!-- Navigation Tabs (Desktop & Top Header) -->
+        <div class="flex border-b border-slate-800 gap-2 overflow-x-auto pb-2 custom-scrollbar">
+            <button onclick="switchTab('daily')" id="tab-daily" class="tab-btn active px-4 py-2 rounded-lg font-medium text-sm border border-slate-700 hover:border-sky-500 transition-all flex items-center gap-2 whitespace-nowrap">
+                <i class="fa-solid fa-calendar-day"></i> Día a Día
+            </button>
+            <button onclick="switchTab('catalog')" id="tab-catalog" class="tab-btn px-4 py-2 rounded-lg font-medium text-sm border border-slate-700 hover:border-sky-500 transition-all flex items-center gap-2 whitespace-nowrap text-slate-300">
+                <i class="fa-solid fa-utensils"></i> Menús y Conversor
+            </button>
+            <button onclick="switchTab('shopping')" id="tab-shopping" class="tab-btn px-4 py-2 rounded-lg font-medium text-sm border border-slate-700 hover:border-sky-500 transition-all flex items-center gap-2 whitespace-nowrap text-slate-300">
+                <i class="fa-solid fa-cart-shopping"></i> Lista de Compras
+            </button>
+            <button onclick="switchTab('tracker')" id="tab-tracker" class="tab-btn px-4 py-2 rounded-lg font-medium text-sm border border-slate-700 hover:border-sky-500 transition-all flex items-center gap-2 whitespace-nowrap text-slate-300">
+                <i class="fa-solid fa-chart-line"></i> Registro y Progreso
+            </button>
+        </div>
+
+        <!-- ==================== TAB 1: DÍA A DÍA ==================== -->
+        <section id="panel-daily" class="space-y-6">
             
-            <!-- DATE & WEEKDAY SELECTOR BAR -->
-            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-3 shadow-lg space-y-3">
-                <div class="flex items-center justify-between">
-                    <div class="flex items-center space-x-2">
-                        <div class="bg-brand-500/10 text-brand-400 p-2 rounded-lg border border-brand-500/20 text-sm">
-                            <i class="fa-regular fa-calendar-days"></i>
-                        </div>
-                        <div>
-                            <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Septiembre 2026</span>
-                            <h2 id="current-selected-date-text" class="text-sm sm:text-base font-extrabold text-white">Lunes, 01 de Septiembre</h2>
-                        </div>
-                    </div>
-
-                    <!-- DATE PICKER INPUT -->
-                    <div class="flex items-center gap-1.5">
-                        <input type="date" id="date-picker" value="2026-09-01" min="2026-09-01" max="2026-09-30" onchange="onDateSelect(this.value)" class="bg-slate-800 border border-slate-700 text-white text-xs rounded-lg px-2.5 py-1.5 font-medium focus:outline-none focus:border-brand-500">
-                    </div>
-                </div>
-
-                <!-- SWIPABLE WEEKDAY PILLS -->
-                <div class="flex items-center gap-1.5 overflow-x-auto pb-1 no-scrollbar text-xs font-semibold" id="weekday-pills">
-                    <!-- JS Populated weekday buttons -->
+            <!-- Day Selector Pills -->
+            <div class="bg-slate-800/80 p-3 rounded-xl border border-slate-700/80">
+                <div class="text-xs text-slate-400 font-semibold mb-2 uppercase tracking-wider">Selecciona el día de la semana:</div>
+                <div class="flex gap-2 overflow-x-auto pb-1 custom-scrollbar" id="day-pills-container">
+                    <!-- Day pills injected via JS -->
                 </div>
             </div>
 
-            <!-- DAILY OVERVIEW CONTAINER (MORNING BIKE + MEALS + NIGHT WORKOUT) -->
-            <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
-
-                <!-- LEFT 2 COLS: COMPLETE DAY CHRONOLOGY -->
-                <div class="lg:col-span-2 space-y-3">
-                    
-                    <!-- 1. MORNING ROUTINE CARD (07:15 AM) -->
-                    <div class="bg-gradient-to-r from-emerald-950/40 via-slate-900 to-slate-900 border border-emerald-500/30 rounded-2xl p-3.5 shadow-md">
-                        <div class="flex items-center justify-between gap-2 mb-1.5">
-                            <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 flex items-center gap-1">
-                                <i class="fa-solid fa-bicycle"></i> 07:15 - 08:00 AM
-                            </span>
-                            <span class="text-[11px] font-bold text-emerald-400">Meta: >8.000 pasos</span>
-                        </div>
-                        <h3 class="text-sm font-bold text-white">Cardio Matutino | Bicicleta Oxford Merak 1</h3>
-                        <p class="text-xs text-slate-300 mt-1 leading-snug">
-                            Salida desde Eduardo Manet directo a la <strong>Ciclovía de Av. Pajaritos (Metro Las Parcelas)</strong>. Ritmo continuo conversacional (>100 lpm).
-                        </p>
-                    </div>
-
-                    <!-- 2. MEALS BREAKDOWN (13:00 / 16:00 / 20:00) -->
-                    <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 shadow-md space-y-3">
-                        <div class="flex items-center justify-between border-b border-slate-800 pb-2.5">
-                            <div>
-                                <span id="daily-menu-badge" class="text-[10px] font-extrabold px-2.5 py-0.5 rounded-full bg-brand-500/20 text-brand-300 border border-brand-500/30 uppercase">
-                                    MENÚ A
-                                </span>
-                                <h3 id="daily-menu-title" class="text-base font-extrabold text-white mt-1">Día de Pollo & Arroz Blanco</h3>
-                            </div>
-                            <button onclick="copyToFatSecret()" class="text-xs bg-slate-800 hover:bg-slate-700 text-brand-300 px-3 py-1.5 rounded-xl border border-slate-700 flex items-center gap-1.5 transition active:scale-95 font-medium shrink-0">
-                                <i class="fa-regular fa-copy text-brand-400"></i> <span class="hidden sm:inline">Copiar</span> FatSecret
-                            </button>
-                        </div>
-
-                        <!-- MEAL 1: ALMUERZO -->
-                        <div id="meal-card-1" class="meal-card bg-slate-950/70 border border-slate-800 rounded-xl p-3 space-y-2 transition-all">
-                            <div class="flex items-start justify-between gap-2">
-                                <div class="flex items-start space-x-2.5">
-                                    <input type="checkbox" id="check-meal-1" onchange="toggleMealLog(1)" class="mt-0.5 w-5 h-5 rounded border-slate-700 bg-slate-800 text-emerald-500 focus:ring-emerald-500 cursor-pointer shrink-0">
-                                    <div>
-                                        <div class="flex items-center gap-2">
-                                            <span class="text-[10px] font-extrabold text-amber-400 bg-amber-400/10 px-1.5 py-0.5 rounded">13:00 hrs</span>
-                                            <h4 class="font-bold text-white text-xs sm:text-sm">Almuerzo Principal</h4>
-                                        </div>
-                                        <p id="meal-1-desc" class="text-xs text-slate-300 mt-1 leading-relaxed">
-                                            <!-- JS Populated -->
-                                        </p>
-                                    </div>
-                                </div>
-                                <span class="text-[11px] font-bold text-slate-400 shrink-0">~620 kcal</span>
-                            </div>
-                            <!-- GRAMS CHIPS -->
-                            <div class="flex flex-wrap gap-1.5 text-[10px] pt-1">
-                                <span id="meal-1-raw-protein" class="bg-slate-800 text-pink-400 px-2 py-0.5 rounded border border-slate-700">Crudo: ~320g</span>
-                                <span id="meal-1-cooked-protein" class="bg-slate-800 text-emerald-400 px-2 py-0.5 rounded border border-slate-700 font-bold">Cocido: 250g Pollo</span>
-                                <span id="meal-1-carb" class="bg-slate-800 text-blue-400 px-2 py-0.5 rounded border border-slate-700">100g Arroz cocido</span>
-                                <span class="bg-slate-800 text-slate-300 px-2 py-0.5 rounded border border-slate-700">1/2 cda Aceite Oliva</span>
-                            </div>
-                        </div>
-
-                        <!-- MEAL 2: COLACIÓN -->
-                        <div id="meal-card-2" class="meal-card bg-slate-950/70 border border-slate-800 rounded-xl p-3 space-y-2 transition-all">
-                            <div class="flex items-start justify-between gap-2">
-                                <div class="flex items-start space-x-2.5">
-                                    <input type="checkbox" id="check-meal-2" onchange="toggleMealLog(2)" class="mt-0.5 w-5 h-5 rounded border-slate-700 bg-slate-800 text-emerald-500 focus:ring-emerald-500 cursor-pointer shrink-0">
-                                    <div>
-                                        <div class="flex items-center gap-2">
-                                            <span class="text-[10px] font-extrabold text-blue-400 bg-blue-400/10 px-1.5 py-0.5 rounded">16:00 hrs</span>
-                                            <h4 class="font-bold text-white text-xs sm:text-sm">Colación Proteica</h4>
-                                        </div>
-                                        <p id="meal-2-desc" class="text-xs text-slate-300 mt-1 leading-relaxed">
-                                            <!-- JS Populated -->
-                                        </p>
-                                    </div>
-                                </div>
-                                <span class="text-[11px] font-bold text-slate-400 shrink-0">~220 kcal</span>
-                            </div>
-                            <div class="flex flex-wrap gap-1.5 text-[10px] pt-1">
-                                <span class="bg-slate-800 text-pink-400 px-2 py-0.5 rounded border border-slate-700 font-bold">1 Yogurt Loncoleche Protein</span>
-                                <span id="meal-2-fruit" class="bg-slate-800 text-blue-400 px-2 py-0.5 rounded border border-slate-700">1 Plátano (60g)</span>
-                            </div>
-                        </div>
-
-                        <!-- MEAL 3: CENA -->
-                        <div id="meal-card-3" class="meal-card bg-slate-950/70 border border-slate-800 rounded-xl p-3 space-y-2 transition-all">
-                            <div class="flex items-start justify-between gap-2">
-                                <div class="flex items-start space-x-2.5">
-                                    <input type="checkbox" id="check-meal-3" onchange="toggleMealLog(3)" class="mt-0.5 w-5 h-5 rounded border-slate-700 bg-slate-800 text-emerald-500 focus:ring-emerald-500 cursor-pointer shrink-0">
-                                    <div>
-                                        <div class="flex items-center gap-2">
-                                            <span class="text-[10px] font-extrabold text-emerald-400 bg-emerald-400/10 px-1.5 py-0.5 rounded">20:00 hrs</span>
-                                            <h4 class="font-bold text-white text-xs sm:text-sm">Cena Recuperadora</h4>
-                                        </div>
-                                        <p id="meal-3-desc" class="text-xs text-slate-300 mt-1 leading-relaxed">
-                                            <!-- JS Populated -->
-                                        </p>
-                                    </div>
-                                </div>
-                                <span class="text-[11px] font-bold text-slate-400 shrink-0">~620 kcal</span>
-                            </div>
-                            <div class="flex flex-wrap gap-1.5 text-[10px] pt-1">
-                                <span id="meal-3-cooked-protein" class="bg-slate-800 text-emerald-400 px-2 py-0.5 rounded border border-slate-700 font-bold">Cocido: 250g Pollo</span>
-                                <span id="meal-3-carb" class="bg-slate-800 text-blue-400 px-2 py-0.5 rounded border border-slate-700">100g Arroz cocido</span>
-                                <span id="meal-3-fat" class="bg-slate-800 text-amber-400 px-2 py-0.5 rounded border border-slate-700">45g Palta (1/4 un)</span>
-                            </div>
-                        </div>
-
-                    </div>
-
-                    <!-- 3. NIGHT WORKOUT ROUTINE (21:00 PM) -->
-                    <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 shadow-md space-y-2.5">
-                        <div class="flex items-center justify-between">
-                            <span class="text-[10px] font-extrabold px-2 py-0.5 rounded bg-brand-500/20 text-brand-300 border border-brand-500/30 uppercase">
-                                <i class="fa-solid fa-dumbbell mr-1"></i> 21:00 PM EN CASA
-                            </span>
-                            <span id="workout-type-badge" class="text-xs font-bold text-amber-400">
-                                Cardio HIIT
-                            </span>
-                        </div>
-
-                        <div id="workout-day-details" class="text-xs text-slate-300 space-y-2 bg-slate-950 p-3 rounded-xl border border-slate-800 leading-relaxed">
-                            <!-- JS Populated -->
-                        </div>
-
-                        <label class="flex items-center space-x-2 text-xs font-semibold text-slate-200 pt-1 cursor-pointer">
-                            <input type="checkbox" id="check-workout" onchange="toggleWorkoutLog()" class="w-4 h-4 rounded border-slate-700 bg-slate-800 text-brand-500 focus:ring-brand-500">
-                            <span>Completado (>8.000 pasos + Ejercicio Noche)</span>
-                        </label>
-                    </div>
-
+            <!-- Active Day Header -->
+            <div class="bg-gradient-to-r from-sky-950/60 to-slate-800 p-4 rounded-xl border border-sky-500/30 flex justify-between items-center">
+                <div>
+                    <h2 class="text-lg font-bold text-sky-300 flex items-center gap-2" id="selected-day-title">
+                        <i class="fa-solid fa-calendar-week"></i> Lunes
+                    </h2>
+                    <p class="text-xs text-slate-400" id="selected-day-subtitle">Enfoque: Cardio HIIT + Menú A (Pollo & Arroz)</p>
                 </div>
-
-                <!-- RIGHT COL: PROGRESS MONITOR & CALENDAR MINI-MAP -->
-                <div class="space-y-4">
-                    
-                    <!-- MACRO CUMPLIMIENTO -->
-                    <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 shadow-md space-y-3">
-                        <div class="flex items-center justify-between">
-                            <h3 class="text-xs font-extrabold text-white uppercase tracking-wider flex items-center gap-1.5">
-                                <i class="fa-solid fa-chart-pie text-brand-400"></i> Avance Diario
-                            </h3>
-                            <span id="macro-percent-text" class="text-xs font-black text-brand-400">0%</span>
-                        </div>
-
-                        <!-- PROGRESS BAR CALORIAS -->
-                        <div class="space-y-1">
-                            <div class="flex justify-between text-[11px] font-medium">
-                                <span class="text-slate-400">Calorías Totales</span>
-                                <span id="progress-kcal-text" class="text-emerald-400 font-bold">0 / 1.631 kcal</span>
-                            </div>
-                            <div class="w-full bg-slate-800 h-2 rounded-full overflow-hidden">
-                                <div id="bar-kcal" class="bg-emerald-500 h-full rounded-full transition-all duration-300" style="width: 0%;"></div>
-                            </div>
-                        </div>
-
-                        <!-- PROGRESS BAR PROTEINA -->
-                        <div class="space-y-1">
-                            <div class="flex justify-between text-[11px] font-medium">
-                                <span class="text-slate-400">Proteínas (145g)</span>
-                                <span id="progress-prot-text" class="text-pink-400 font-bold">0g / 145g</span>
-                            </div>
-                            <div class="w-full bg-slate-800 h-1.5 rounded-full overflow-hidden">
-                                <div id="bar-prot" class="bg-pink-500 h-full rounded-full transition-all duration-300" style="width: 0%;"></div>
-                            </div>
-                        </div>
-
-                        <!-- PROGRESS BAR CARBOHIDRATOS -->
-                        <div class="space-y-1">
-                            <div class="flex justify-between text-[11px] font-medium">
-                                <span class="text-slate-400">Carbohidratos (166g)</span>
-                                <span id="progress-carb-text" class="text-blue-400 font-bold">0g / 166g</span>
-                            </div>
-                            <div class="w-full bg-slate-800 h-1.5 rounded-full overflow-hidden">
-                                <div id="bar-carb" class="bg-blue-500 h-full rounded-full transition-all duration-300" style="width: 0%;"></div>
-                            </div>
-                        </div>
-
-                        <!-- PROGRESS BAR GRASAS -->
-                        <div class="space-y-1">
-                            <div class="flex justify-between text-[11px] font-medium">
-                                <span class="text-slate-400">Grasas (43g)</span>
-                                <span id="progress-fat-text" class="text-amber-400 font-bold">0g / 43g</span>
-                            </div>
-                            <div class="w-full bg-slate-800 h-1.5 rounded-full overflow-hidden">
-                                <div id="bar-fat" class="bg-amber-500 h-full rounded-full transition-all duration-300" style="width: 0%;"></div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- CALENDAR MES COMPLETO -->
-                    <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 shadow-md space-y-3">
-                        <h3 class="text-xs font-extrabold text-white uppercase tracking-wider flex items-center gap-1.5">
-                            <i class="fa-solid fa-calendar-grid text-brand-400"></i> Calendario Septiembre
-                        </h3>
-
-                        <div id="calendar-month-grid" class="grid grid-cols-4 sm:grid-cols-5 lg:grid-cols-4 gap-1.5 text-center text-xs">
-                            <!-- Generated via JS -->
-                        </div>
-                    </div>
-
+                <div class="text-right">
+                    <span class="text-xs text-slate-400 block">Progreso diario</span>
+                    <span class="text-sm font-bold text-emerald-400" id="daily-completion-badge">0 / 5 completado</span>
                 </div>
+            </div>
 
+            <!-- Schedule Timeline -->
+            <div class="space-y-4" id="daily-schedule-timeline">
+                <!-- Injected via JS -->
             </div>
 
         </section>
 
-        <!-- ================= TAB 2: MENÚS & OPCIONES DE REEMPLAZO ================= -->
-        <section id="tab-menus" class="tab-content hidden space-y-4">
+        <!-- ==================== TAB 2: MENÚS Y CONVERSOR ==================== -->
+        <section id="panel-catalog" class="hidden space-y-6">
             
-            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-5 shadow-lg space-y-4">
-                <div>
-                    <span class="text-[10px] font-extrabold text-brand-400 uppercase tracking-wider">Variedad Sin Pescado ni Pan</span>
-                    <h2 class="text-lg font-black text-white">Catálogo Completo de Menús y Reemplazos</h2>
-                    <p class="text-xs text-slate-400">Todos calculados exactamente para tus 1.631 kcal y 145g de proteína diaria.</p>
-                </div>
-
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="all-menus-container">
-                    <!-- JS Populated Menu Cards -->
-                </div>
-            </div>
-
-            <!-- TABLA DE REEMPLAZOS EQUIVALENTES -->
-            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-5 shadow-lg space-y-3">
-                <h3 class="text-sm font-extrabold text-white flex items-center gap-2">
-                    <i class="fa-solid fa-arrow-rotate-left text-emerald-400"></i> Tabla de Intercambio Rápido
+            <!-- Interactive Raw vs Cooked Converter -->
+            <div class="bg-slate-800 p-5 rounded-xl border border-slate-700 space-y-4">
+                <h3 class="text-md font-bold text-sky-400 flex items-center gap-2">
+                    <i class="fa-solid fa-calculator"></i> Conversor de Alimentos: Crudo ↔ Cocido
                 </h3>
+                <p class="text-xs text-slate-400">Calcula la equivalencia exacta para pesar tus porciones en la balanza de cocina.</p>
                 
-                <div class="overflow-x-auto">
-                    <table class="w-full text-left text-xs border-collapse">
-                        <thead>
-                            <tr class="border-b border-slate-800 text-slate-400 uppercase text-[10px]">
-                                <th class="p-2">Grupo</th>
-                                <th class="p-2">Alimento Principal</th>
-                                <th class="p-2">Reemplazo Equivalente (Misma Macro)</th>
-                            </tr>
-                        </thead>
-                        <tbody class="divide-y divide-slate-800/60 text-slate-300">
-                            <tr>
-                                <td class="p-2 font-bold text-pink-400">Proteína (250g cocido)</td>
-                                <td class="p-2">Pechuga Pollo / Pavo</td>
-                                <td class="p-2">250g Posta Negra / 250g Pulpa Cerdo Magra / 2.5 Latas Atún Drenado / 3 Huevos + 3 Claras</td>
-                            </tr>
-                            <tr>
-                                <td class="p-2 font-bold text-blue-400">Carbohidrato A</td>
-                                <td class="p-2">100g Arroz cocido</td>
-                                <td class="p-2">110g Fideos cocidos / 150g Papa hervida / 160g Choclo desgranado</td>
-                            </tr>
-                            <tr>
-                                <td class="p-2 font-bold text-amber-400">Grasas Saludables</td>
-                                <td class="p-2">45g Palta (1/4 un)</td>
-                                <td class="p-2">1/2 cda (10g) Aceite de Oliva Extra Virgen / 11 Aceitunas / 25g Frutos Secos</td>
-                            </tr>
-                            <tr>
-                                <td class="p-2 font-bold text-emerald-400">Lácteo Colación</td>
-                                <td class="p-2">1 Loncoleche Protein</td>
-                                <td class="p-2">200 ml Leche Descremada / 1 Quesillo (60g) / 1 Scoop Whey Protein</td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
-            </div>
-
-        </section>
-
-        <!-- ================= TAB 3: CALCULADORA DE GRAMOS & BATCH PREP ================= -->
-        <section id="tab-calculator" class="tab-content hidden space-y-4">
-            
-            <div class="bg-gradient-to-br from-slate-900 via-slate-900 to-brand-950/40 border border-slate-800 rounded-2xl p-4 sm:p-5 shadow-lg space-y-4">
-                <div>
-                    <span class="text-[10px] font-extrabold text-brand-400 uppercase tracking-wider">Herramienta de Balanza</span>
-                    <h2 class="text-lg font-black text-white">Calculadora Inteligente Crudo vs. Cocido</h2>
-                    <p class="text-xs text-slate-400">Pesa exactamente en crudo para obtener tus 250g finales de carne o 100g de carbohidratos en el plato.</p>
-                </div>
-
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-center">
-                    
-                    <div class="space-y-3 bg-slate-950 p-3.5 rounded-xl border border-slate-800">
-                        <label class="block text-xs font-bold text-slate-300">1. Selecciona el Alimento</label>
-                        <select id="calc-food-select" onchange="calculateRawCooked()" class="w-full bg-slate-800 border border-slate-700 text-white text-xs rounded-lg p-2.5 font-medium focus:outline-none focus:border-brand-500">
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-300 mb-1">Tipo de Alimento</label>
+                        <select id="calc-food" onchange="calculateRawCooked()" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-200 focus:outline-none focus:border-sky-500">
                             <option value="pollo">Pechuga de Pollo / Pavo</option>
-                            <option value="vacuno">Posta Negra / Rosada / Cerdo Magro</option>
+                            <option value="vacuno">Posta Negra / Rosada / Cerdo</option>
                             <option value="molida">Carne Molida 5% Grasa</option>
                             <option value="arroz">Arroz Blanco</option>
                             <option value="fideos">Fideos / Tallarines</option>
-                            <option value="papa">Papas Enteras</option>
+                            <option value="papas">Papas Enteras</option>
                             <option value="choclo">Choclo Desgranado</option>
                         </select>
-
-                        <div class="space-y-2 pt-2">
-                            <div class="flex justify-between text-xs font-semibold">
-                                <span class="text-slate-400">Meta Cocido en Plato:</span>
-                                <span id="calc-cooked-val" class="text-emerald-400 font-bold">250 g</span>
-                            </div>
-                            <input type="range" id="calc-cooked-slider" min="50" max="400" step="10" value="250" oninput="calculateRawCooked()" class="w-full accent-emerald-500 cursor-pointer">
-                        </div>
                     </div>
-
-                    <div class="md:col-span-2 grid grid-cols-2 gap-3">
-                        <div class="bg-slate-950 border border-pink-500/30 p-3.5 rounded-xl text-center space-y-1">
-                            <span class="text-[11px] font-bold text-pink-400 uppercase">A Pesar en CRUDO</span>
-                            <div id="calc-result-raw" class="text-2xl sm:text-3xl font-black text-pink-400">~320 g</div>
-                            <p id="calc-result-note-raw" class="text-[10px] text-slate-500">Pierde ~22% de agua en cocción</p>
-                        </div>
-                        <div class="bg-slate-950 border border-emerald-500/30 p-3.5 rounded-xl text-center space-y-1">
-                            <span class="text-[11px] font-bold text-emerald-400 uppercase">Resultado en COCIDO</span>
-                            <div id="calc-result-cooked" class="text-2xl sm:text-3xl font-black text-emerald-400">250 g</div>
-                            <p class="text-[10px] text-slate-500">Aporte exacto pauta NFT №1</p>
-                        </div>
-                    </div>
-
-                </div>
-            </div>
-
-            <!-- BATCH COOKING TIP CARD -->
-            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 shadow-md space-y-3">
-                <h3 class="text-xs font-extrabold text-white uppercase tracking-wider flex items-center gap-1.5">
-                    <i class="fa-solid fa-fire-burner text-amber-400"></i> Cocina en Lote (Batch Prep de Domingo)
-                </h3>
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
-                    <div class="bg-slate-950 p-3 rounded-xl border border-slate-800 space-y-1">
-                        <strong class="text-pink-400 block font-bold">Pollo/Carne para 3 Días:</strong>
-                        <p class="text-slate-300">Pesa <span class="text-white font-bold">1,9 kg en crudo</span>. Cocina al horno/sartén. Divide en 6 recipientes de <span class="text-emerald-400 font-bold">250g cocido</span>.</p>
-                    </div>
-                    <div class="bg-slate-950 p-3 rounded-xl border border-slate-800 space-y-1">
-                        <strong class="text-blue-400 block font-bold">Arroz para 3 Días:</strong>
-                        <p class="text-slate-300">Pesa <span class="text-white font-bold">240g de arroz seco</span> (rinde ~600g cocido). Guarda en porciones de <span class="text-blue-400 font-bold">100g cocido</span>.</p>
-                    </div>
-                    <div class="bg-slate-950 p-3 rounded-xl border border-slate-800 space-y-1">
-                        <strong class="text-amber-400 block font-bold">Papas Hervidas:</strong>
-                        <p class="text-slate-300">Pesa 6 papas medianas (~900g crudas). Hirvuelas con cáscara. Cada papa de <span class="text-amber-400 font-bold">150g</span> es la porción exacta.</p>
-                    </div>
-                </div>
-            </div>
-
-        </section>
-
-        <!-- ================= TAB 4: LISTA DE COMPRAS SEMANAL Y MENSUAL ================= -->
-        <section id="tab-shopping" class="tab-content hidden space-y-4">
-            
-            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-5 shadow-lg space-y-4">
-                <div class="flex flex-wrap items-center justify-between gap-3">
                     <div>
-                        <span class="text-[10px] font-extrabold text-emerald-400 uppercase tracking-wider">Supermercado & Vega Ponce</span>
-                        <h2 class="text-lg font-black text-white">Lista de Compras Inteligente</h2>
+                        <label class="block text-xs font-semibold text-slate-300 mb-1">Peso Cocido (Gramos)</label>
+                        <input type="number" id="calc-cooked" value="250" oninput="calculateRawCooked('cooked')" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-200 focus:outline-none focus:border-sky-500">
                     </div>
-                    
-                    <!-- FILTER TOGGLES -->
-                    <div class="flex gap-1.5 bg-slate-950 p-1 rounded-xl border border-slate-800 text-xs">
-                        <button onclick="filterShopping('all')" id="shop-filter-all" class="shop-filter-btn active px-3 py-1 rounded-lg font-semibold bg-brand-600 text-white">Todo</button>
-                        <button onclick="filterShopping('weekly')" id="shop-filter-weekly" class="shop-filter-btn px-3 py-1 rounded-lg font-semibold text-slate-400 hover:text-white">Semanal (Frescos)</button>
-                        <button onclick="filterShopping('monthly')" id="shop-filter-monthly" class="shop-filter-btn px-3 py-1 rounded-lg font-semibold text-slate-400 hover:text-white">Mensual (Abarrotes)</button>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-300 mb-1">Equivalente Crudo (Gramos)</label>
+                        <input type="number" id="calc-raw" value="320" oninput="calculateRawCooked('raw')" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm text-amber-400 font-bold focus:outline-none focus:border-sky-500">
                     </div>
                 </div>
+                <p class="text-xs text-slate-400 italic" id="calc-note">* El pollo pierde aproximadamente 22% de agua durante la cocción.</p>
+            </div>
 
-                <!-- CHECKABLE SHOPPING LIST -->
-                <div id="shopping-list-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
-                    <!-- JS Populated List -->
-                </div>
+            <!-- Full Recipe Cards Catalog -->
+            <div class="space-y-4" id="menus-catalog-container">
+                <!-- Injected via JS -->
             </div>
 
         </section>
 
-        <!-- ================= TAB 5: ENTRENAMIENTOS (NFT №1) ================= -->
-        <section id="tab-workout" class="tab-content hidden space-y-4">
+        <!-- ==================== TAB 3: LISTA DE COMPRAS ==================== -->
+        <section id="panel-shopping" class="hidden space-y-6">
             
-            <!-- WORKOUT BANNER -->
-            <div class="bg-gradient-to-r from-emerald-950/60 via-slate-900 to-slate-900 border border-emerald-500/30 rounded-2xl p-4 shadow-lg flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 bg-slate-800 p-4 rounded-xl border border-slate-700">
                 <div>
-                    <span class="text-[10px] font-extrabold text-emerald-400 uppercase tracking-wider">
-                        <i class="fa-solid fa-bicycle mr-1"></i> Bici Matutina + Rutina Noche
-                    </span>
-                    <h2 class="text-lg font-black text-white">Esquema Semanal NFT №1</h2>
-                    <p class="text-xs text-slate-300">Meta obligatoria: >8.000 pasos diarios contados con smartwatch o app.</p>
+                    <h3 class="text-md font-bold text-sky-400 flex items-center gap-2">
+                        <i class="fa-solid fa-basket-shopping"></i> Lista de Compras Organizada
+                    </h3>
+                    <p class="text-xs text-slate-400">Filtrada por frecuencia de compra para optimizar la frescura de las carnes y verduras.</p>
+                </div>
+                <div class="flex gap-2">
+                    <button onclick="renderShoppingList('all')" id="shop-filter-all" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-sky-600 text-white">Todas</button>
+                    <button onclick="renderShoppingList('weekly')" id="shop-filter-weekly" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-700 text-slate-300 hover:bg-slate-600">Semanales (Frescos)</button>
+                    <button onclick="renderShoppingList('monthly')" id="shop-filter-monthly" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-700 text-slate-300 hover:bg-slate-600">Mensuales (Abarrotes)</button>
                 </div>
             </div>
 
-            <!-- ROUTINES GRID -->
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="shopping-list-container">
+                <!-- Injected via JS -->
+            </div>
+
+        </section>
+
+        <!-- ==================== TAB 4: REGISTRO Y PROGRESO ==================== -->
+        <section id="panel-tracker" class="hidden space-y-6">
+            
+            <div class="bg-slate-800 p-5 rounded-xl border border-slate-700 space-y-4">
+                <div class="flex justify-between items-center">
+                    <h3 class="text-md font-bold text-sky-400 flex items-center gap-2">
+                        <i class="fa-solid fa-calendar-check"></i> Registro Mensual (Septiembre 2026)
+                    </h3>
+                    <button onclick="clearAllProgress()" class="text-xs text-rose-400 hover:underline">Reiniciar Progreso</button>
+                </div>
+                <p class="text-xs text-slate-400">Monitorea la constancia de tus hábitos. Haz clic en un día para registrar tus progresos.</p>
                 
-                <!-- CARDIO HIIT (MON / FRI) -->
-                <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 shadow-md space-y-3">
-                    <div class="flex justify-between items-center">
-                        <h3 class="font-bold text-white text-sm flex items-center gap-1.5">
-                            <i class="fa-solid fa-bolt text-amber-400"></i> Cardio HIIT (Lunes y Viernes)
-                        </h3>
-                        <span class="text-[10px] font-extrabold px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30">Casa / Sin Peso</span>
-                    </div>
-
-                    <div class="space-y-2 text-xs">
-                        <div class="p-2.5 bg-slate-950 rounded-xl border border-slate-800">
-                            <strong class="text-amber-400 block mb-0.5">Circuito 1:</strong> Skipping (30s) + Talón al glúteo (30s) + Saltos tijera (30s) • Descanso 60s
-                        </div>
-                        <div class="p-2.5 bg-slate-950 rounded-xl border border-slate-800">
-                            <strong class="text-amber-400 block mb-0.5">Circuito 2 (Core):</strong> Abdominal Oblicuo + Corto + Bicicleta (3 series x 30s)
-                        </div>
-                        <div class="p-2.5 bg-slate-950 rounded-xl border border-slate-800">
-                            <strong class="text-amber-400 block mb-0.5">Circuito 3:</strong> Push Up Tríceps + Fondo en Banco + Plancha toque hombro
-                        </div>
-                        <div class="p-2.5 bg-slate-950 rounded-xl border border-slate-800">
-                            <strong class="text-amber-400 block mb-0.5">Cierre Explosivo:</strong> Saltos al pecho + Sentadilla salto + Burpees (fase bajada 3s)
-                        </div>
-                    </div>
+                <!-- Calendar Month Grid -->
+                <div class="grid grid-cols-7 gap-1 text-center text-xs font-semibold text-slate-400 py-2 border-b border-slate-700">
+                    <div>Lun</div><div>Mar</div><div>Mié</div><div>Jue</div><div>Vie</div><div>Sáb</div><div>Dom</div>
                 </div>
-
-                <!-- FULL BODY (TUE / THU / SAT) -->
-                <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 shadow-md space-y-3">
-                    <div class="flex justify-between items-center">
-                        <h3 class="font-bold text-white text-sm flex items-center gap-1.5">
-                            <i class="fa-solid fa-dumbbell text-brand-400"></i> Full Body (Mar / Jue / Sáb)
-                        </h3>
-                        <span class="text-[10px] font-extrabold px-2 py-0.5 rounded bg-brand-500/20 text-brand-300 border border-brand-500/30">Con Mancuernas</span>
-                    </div>
-
-                    <div class="space-y-1.5 text-xs">
-                        <div class="p-2 bg-slate-950 rounded-xl border border-slate-800 flex justify-between">
-                            <span>Plancha Frontal y Lateral</span>
-                            <span class="font-bold text-brand-400">3 series x 45 seg</span>
-                        </div>
-                        <div class="p-2 bg-slate-950 rounded-xl border border-slate-800 flex justify-between">
-                            <span>Sentadilla Sumo con Mancuerna</span>
-                            <span class="font-bold text-brand-400">3 series x 15 reps</span>
-                        </div>
-                        <div class="p-2 bg-slate-950 rounded-xl border border-slate-800 flex justify-between">
-                            <span>Prensa Hombros con Mancuernas</span>
-                            <span class="font-bold text-brand-400">3 series x 12 reps</span>
-                        </div>
-                        <div class="p-2 bg-slate-950 rounded-xl border border-slate-800 flex justify-between">
-                            <span>Puente Glúteo con Peso</span>
-                            <span class="font-bold text-brand-400">3 series x 15 reps</span>
-                        </div>
-                        <div class="p-2 bg-slate-950 rounded-xl border border-slate-800 flex justify-between">
-                            <span>Remo Unilateral y Estocadas</span>
-                            <span class="font-bold text-brand-400">3 series x 12 x lado</span>
-                        </div>
-                    </div>
+                <div class="grid grid-cols-7 gap-1.5" id="calendar-month-grid">
+                    <!-- Injected via JS -->
                 </div>
-
             </div>
+
         </section>
 
     </main>
 
-    <!-- MOBILE BOTTOM NAVIGATION BAR -->
-    <nav class="fixed bottom-0 left-0 right-0 z-50 bg-slate-900/95 backdrop-blur-md border-t border-slate-800 px-2 py-2">
-        <div class="max-w-lg mx-auto flex items-center justify-around text-center text-[10px] font-medium">
-            
-            <button onclick="switchTab('daily')" id="nav-btn-daily" class="nav-btn active-tab flex-1 py-1.5 px-1 rounded-xl transition flex flex-col items-center gap-0.5">
-                <i class="fa-solid fa-calendar-day text-base"></i>
-                <span>Día a Día</span>
+    <!-- Bottom Mobile Nav -->
+    <nav class="fixed bottom-0 left-0 right-0 bg-slate-900/95 backdrop-blur border-t border-slate-800 py-2 px-4 z-40 sm:hidden">
+        <div class="flex justify-around items-center text-center">
+            <button onclick="switchTab('daily')" id="mob-tab-daily" class="flex flex-col items-center gap-1 text-sky-400">
+                <i class="fa-solid fa-calendar-day text-lg"></i>
+                <span class="text-[10px] font-medium">Día a Día</span>
             </button>
-
-            <button onclick="switchTab('menus')" id="nav-btn-menus" class="nav-btn flex-1 py-1.5 px-1 rounded-xl text-slate-400 hover:text-slate-200 transition flex flex-col items-center gap-0.5">
-                <i class="fa-solid fa-utensils text-base"></i>
-                <span>Menús</span>
+            <button onclick="switchTab('catalog')" id="mob-tab-catalog" class="flex flex-col items-center gap-1 text-slate-400">
+                <i class="fa-solid fa-utensils text-lg"></i>
+                <span class="text-[10px] font-medium">Menús</span>
             </button>
-
-            <button onclick="switchTab('calculator')" id="nav-btn-calculator" class="nav-btn flex-1 py-1.5 px-1 rounded-xl text-slate-400 hover:text-slate-200 transition flex flex-col items-center gap-0.5">
-                <i class="fa-solid fa-scale-balanced text-base"></i>
-                <span>Balanza</span>
+            <button onclick="switchTab('shopping')" id="mob-tab-shopping" class="flex flex-col items-center gap-1 text-slate-400">
+                <i class="fa-solid fa-cart-shopping text-lg"></i>
+                <span class="text-[10px] font-medium">Compras</span>
             </button>
-
-            <button onclick="switchTab('shopping')" id="nav-btn-shopping" class="nav-btn flex-1 py-1.5 px-1 rounded-xl text-slate-400 hover:text-slate-200 transition flex flex-col items-center gap-0.5">
-                <i class="fa-solid fa-cart-shopping text-base"></i>
-                <span>Compras</span>
+            <button onclick="switchTab('tracker')" id="mob-tab-tracker" class="flex flex-col items-center gap-1 text-slate-400">
+                <i class="fa-solid fa-chart-line text-lg"></i>
+                <span class="text-[10px] font-medium">Progreso</span>
             </button>
-
-            <button onclick="switchTab('workout')" id="nav-btn-workout" class="nav-btn flex-1 py-1.5 px-1 rounded-xl text-slate-400 hover:text-slate-200 transition flex flex-col items-center gap-0.5">
-                <i class="fa-solid fa-dumbbell text-base"></i>
-                <span>Rutina</span>
-            </button>
-
         </div>
     </nav>
 
-    <!-- JAVASCRIPT APPLICATION LOGIC -->
     <script>
-        // ================= APP DATA & MENUS =================
-        const menus = {
-            'A': {
-                name: "Menú A: Pollo & Arroz Blanco",
-                subtitle: "Sabor magro de fácil digestión y rápida preparación",
-                meal1: "Pechuga de pollo al horno/sartén con ajo y orégano + Arroz blanco cocido + Tomate picado y lechuga fresca con oliva.",
-                meal1_raw: "~320g crudo",
-                meal1_cooked: "250g Pollo",
-                meal1_carb: "100g Arroz (3/4 taza)",
-                meal2: "1 Yogurt Loncoleche Protein + 1 Plátano mediano (60g).",
-                meal2_fruit: "1 Plátano (60g)",
-                meal3: "Pechuga de pollo desmenuzada + Arroz blanco cocido + Ensalada de pepino con 1/4 de palta.",
-                meal3_cooked: "250g Pollo",
-                meal3_carb: "100g Arroz (3/4 taza)",
-                meal3_fat: "45g Palta (1/4 un)",
-            },
-            'B': {
-                name: "Menú B: Vacuno & Fideos",
-                subtitle: "Rico en hierro y aminoácidos para densidad muscular",
-                meal1: "Posta negra o rosada en tiras al sartén + Fideos cocidos + Ensalada de apio con zanahoria rallada.",
-                meal1_raw: "~330g crudo",
-                meal1_cooked: "250g Posta Negra",
-                meal1_carb: "110g Fideos (3/4 taza)",
-                meal2: "200 ml Leche Descremadas + 1 Manzana chica (100g).",
-                meal2_fruit: "1 Manzana (100g)",
-                meal3: "Carne molida 5% grasa salteada + Fideos cocidos + Ensalada de espinaca con 1/4 de palta.",
-                meal3_cooked: "250g Carne Molida 5%",
-                meal3_carb: "110g Fideos (3/4 taza)",
-                meal3_fat: "45g Palta (1/4 un)",
-            },
-            'C': {
-                name: "Menú C: Atún al Agua & Papa Cocida",
-                subtitle: "Proteína directa de lata y potasio para recuperación",
-                meal1: "Atún al agua drenado (~2.5 latas) + Papa cocida con cáscara + Brócoli al vapor aliñado con aceite de oliva.",
-                meal1_raw: "Drenado directo",
-                meal1_cooked: "250g Atún al agua",
-                meal1_carb: "150g Papa (1 un mediana)",
-                meal2: "1 Yogurt Loncoleche Protein + 100g de frutos rojos (arándanos o frutillas).",
-                meal2_fruit: "100g Frutos Rojos",
-                meal3: "Pechuga de pavo o pulpa de cerdo magra + Papa cocida + Tomate en rodajas con oliva.",
-                meal3_cooked: "250g Pavo / Cerdo",
-                meal3_carb: "150g Papa (1 un mediana)",
-                meal3_fat: "1/2 cda Aceite Oliva",
-            },
-            'D': {
-                name: "Menú D: Cerdo Magro / Omelette & Choclo",
-                subtitle: "Variedad de proteína magra con choclo dulce",
-                meal1: "Pulpa de cerdo magra a la plancha + Choclo desgranado cocido + Zapallo italiano salteado con oliva.",
-                meal1_raw: "~330g crudo",
-                meal1_cooked: "250g Cerdo Magro",
-                meal1_carb: "160g Choclo (1 taza)",
-                meal2: "1 Yogurt Loncoleche Protein + 2 Mandarinas (120g).",
-                meal2_fruit: "2 Mandarinas (120g)",
-                meal3: "Omelette proteico (3 huevos enteros + 3 claras líquidas) + Choclo cocido + Tomate y 1/4 de palta.",
-                meal3_cooked: "3 Huevos + 3 Claras",
-                meal3_carb: "160g Choclo (1 taza)",
-                meal3_fat: "45g Palta (1/4 un)",
-            }
-        };
-
-        // September 2026 Calendar Mapping (Weekdays, Menus, Routines)
-        const septemberMap = {
-            '2026-09-01': { dayLabel: 'Mar 01', menu: 'A', workout: 'Full Body (Mancuernas)', workoutCode: 'fullbody' },
-            '2026-09-02': { dayLabel: 'Mié 02', menu: 'B', workout: 'Descanso Activo / Elongación', workoutCode: 'rest' },
-            '2026-09-03': { dayLabel: 'Jue 03', menu: 'C', workout: 'Full Body (Mancuernas)', workoutCode: 'fullbody' },
-            '2026-09-04': { dayLabel: 'Vie 04', menu: 'D', workout: 'Cardio HIIT + Abdomen', workoutCode: 'hiit' },
-            '2026-09-05': { dayLabel: 'Sáb 05', menu: 'A', workout: 'Full Body (Mancuernas)', workoutCode: 'fullbody', cheat: true },
-            '2026-09-06': { dayLabel: 'Dom 06', menu: 'B', workout: 'Descanso Activo / Elongación', workoutCode: 'rest' },
-            '2026-09-07': { dayLabel: 'Lun 07', menu: 'C', workout: 'Cardio HIIT + Abdomen', workoutCode: 'hiit' },
-            '2026-09-08': { dayLabel: 'Mar 08', menu: 'D', workout: 'Full Body (Mancuernas)', workoutCode: 'fullbody' },
-            '2026-09-09': { dayLabel: 'Mié 09', menu: 'A', workout: 'Descanso Activo / Elongación', workoutCode: 'rest' },
-            '2026-09-10': { dayLabel: 'Jue 10', menu: 'B', workout: 'Full Body (Mancuernas)', workoutCode: 'fullbody' },
-            '2026-09-11': { dayLabel: 'Vie 11', menu: 'C', workout: 'Cardio HIIT + Abdomen', workoutCode: 'hiit' },
-            '2026-09-12': { dayLabel: 'Sáb 12', menu: 'D', workout: 'Full Body (Mancuernas)', workoutCode: 'fullbody', cheat: true },
-            '2026-09-13': { dayLabel: 'Dom 13', menu: 'A', workout: 'Descanso Activo / Elongación', workoutCode: 'rest' },
-            '2026-09-14': { dayLabel: 'Lun 14', menu: 'B', workout: 'Cardio HIIT + Abdomen', workoutCode: 'hiit' },
-            '2026-09-15': { dayLabel: 'Mar 15', menu: 'C', workout: 'Full Body (Mancuernas)', workoutCode: 'fullbody' },
-            '2026-09-16': { dayLabel: 'Mié 16', menu: 'D', workout: 'Descanso Activo / Elongación', workoutCode: 'rest' },
-            '2026-09-17': { dayLabel: 'Jue 17', menu: 'A', workout: 'Full Body (Mancuernas)', workoutCode: 'fullbody' },
-            '2026-09-18': { dayLabel: 'Vie 18', menu: 'B', workout: 'Cardio HIIT + Abdomen', workoutCode: 'hiit' },
-            '2026-09-19': { dayLabel: 'Sáb 19', menu: 'C', workout: 'Full Body (Mancuernas)', workoutCode: 'fullbody', cheat: true },
-            '2026-09-20': { dayLabel: 'Dom 20', menu: 'D', workout: 'Descanso Activo / Elongación', workoutCode: 'rest' },
-            '2026-09-21': { dayLabel: 'Lun 21', menu: 'A', workout: 'Cardio HIIT + Abdomen', workoutCode: 'hiit' },
-            '2026-09-22': { dayLabel: 'Mar 22', menu: 'B', workout: 'Full Body (Mancuernas)', workoutCode: 'fullbody' },
-            '2026-09-23': { dayLabel: 'Mié 23', menu: 'C', workout: 'Descanso Activo / Elongación', workoutCode: 'rest' },
-            '2026-09-24': { dayLabel: 'Jue 24', menu: 'D', workout: 'Full Body (Mancuernas)', workoutCode: 'fullbody' },
-            '2026-09-25': { dayLabel: 'Vie 25', menu: 'A', workout: 'Cardio HIIT + Abdomen', workoutCode: 'hiit' },
-            '2026-09-26': { dayLabel: 'Sáb 26', menu: 'B', workout: 'Full Body (Mancuernas)', workoutCode: 'fullbody', cheat: true },
-            '2026-09-27': { dayLabel: 'Dom 27', menu: 'C', workout: 'Descanso Activo / Elongación', workoutCode: 'rest' },
-            '2026-09-28': { dayLabel: 'Lun 28', menu: 'D', workout: 'Cardio HIIT + Abdomen', workoutCode: 'hiit' },
-            '2026-09-29': { dayLabel: 'Mar 29', menu: 'A', workout: 'Full Body (Mancuernas)', workoutCode: 'fullbody' },
-            '2026-09-30': { dayLabel: 'Mié 30', menu: 'B', workout: 'Descanso Activo / Elongación', workoutCode: 'rest' },
-        };
-
-        const shoppingItems = [
-            { id: 's1', name: 'Pechuga de Pollo', qty: '4,0 kg', cat: 'weekly', freq: 'Semanal' },
-            { id: 's2', name: 'Posta Negra / Rosada', qty: '2,0 kg', cat: 'weekly', freq: 'Semanal' },
-            { id: 's3', name: 'Carne Molida 5% Grasa', qty: '2,0 kg', cat: 'weekly', freq: 'Semanal' },
-            { id: 's4', name: 'Pulpa Cerdo Magra / Pavo', qty: '3,5 kg', cat: 'weekly', freq: 'Semanal' },
-            { id: 's5', name: 'Atún al Agua Drenado', qty: '22 Latas', cat: 'monthly', freq: 'Mensual' },
-            { id: 's6', name: 'Yogurt Loncoleche Protein', qty: '22 Unidades', cat: 'monthly', freq: 'Mensual' },
-            { id: 's7', name: 'Huevos Enteros', qty: '3 Docenas', cat: 'weekly', freq: 'Semanal' },
-            { id: 's8', name: 'Claras de Huevo Líquidas', qty: '2 Litros', cat: 'monthly', freq: 'Mensual' },
-            { id: 's9', name: 'Arroz Blanco', qty: '1 kg Seco', cat: 'monthly', freq: 'Mensual' },
-            { id: 's10', name: 'Fideos / Tallarines', qty: '1 kg Seco', cat: 'monthly', freq: 'Mensual' },
-            { id: 's11', name: 'Papas Frescas', qty: '2,5 kg', cat: 'weekly', freq: 'Semanal' },
-            { id: 's12', name: 'Choclo Congelado', qty: '2,5 kg', cat: 'monthly', freq: 'Mensual' },
-            { id: 's13', name: 'Tomates, Lechuga, Pepino', qty: 'Frescos', cat: 'weekly', freq: 'Semanal' },
-            { id: 's14', name: 'Paltas Medianas', qty: '1,5 kg (~12 un)', cat: 'weekly', freq: 'Semanal' },
-            { id: 's15', name: 'Aceite de Oliva Extra Virgen', qty: '1 Botella', cat: 'monthly', freq: 'Mensual' },
-        ];
-
-        // State Storage
         let userState = {
             selectedDate: '2026-09-01',
+            selectedDay: 'Lunes',
             logs: {},
             shoppingChecked: {}
         };
 
-        // Initialize App
-        window.addEventListener('DOMContentLoaded', () => {
-            loadState();
-            renderWeekdayPills();
-            renderCalendarMonth();
-            renderAllMenusCatalog();
-            renderShoppingList('all');
-            onDateSelect(userState.selectedDate || '2026-09-01');
-            calculateRawCooked();
-        });
-
-        // Tab Switcher
-        function switchTab(tabKey) {
-            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
-            document.querySelectorAll('.nav-btn').forEach(btn => {
-                btn.classList.remove('active-tab');
-                btn.classList.add('text-slate-400');
-            });
-
-            document.getElementById(`tab-${tabKey}`).classList.remove('hidden');
-            const activeBtn = document.getElementById(`nav-btn-${tabKey}`);
-            if (activeBtn) {
-                activeBtn.classList.add('active-tab');
-                activeBtn.classList.remove('text-slate-400');
+        function loadState() {
+            try {
+                const saved = localStorage.getItem('user_nft_state_v3');
+                if (saved) {
+                    const parsed = JSON.parse(saved);
+                    userState = Object.assign({}, userState, parsed);
+                }
+            } catch (e) {
+                console.warn('Error loading state from localStorage:', e);
             }
-
-            window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
-        // Render Weekday Pills for horizontal swiping
-        function renderWeekdayPills() {
-            const container = document.getElementById('weekday-pills');
-            container.innerHTML = '';
-
-            Object.keys(septemberMap).forEach(dateStr => {
-                const info = septemberMap[dateStr];
-                const btn = document.createElement('button');
-                btn.id = `pill-${dateStr}`;
-                btn.onclick = () => onDateSelect(dateStr);
-                btn.className = `px-3 py-1.5 rounded-xl text-center border shrink-0 transition ${dateStr === userState.selectedDate ? 'bg-brand-600 text-white border-brand-500 font-bold' : 'bg-slate-800/80 text-slate-300 border-slate-700 hover:border-slate-500'}`;
-                btn.innerHTML = `${info.dayLabel}`;
-                container.appendChild(btn);
-            });
+        function saveState() {
+            try {
+                localStorage.setItem('user_nft_state_v3', JSON.stringify(userState));
+            } catch (e) {
+                console.warn('Error saving state to localStorage:', e);
+            }
         }
 
-        // Date Select Handler
-        function onDateSelect(dateStr) {
-            userState.selectedDate = dateStr;
-            document.getElementById('date-picker').value = dateStr;
-
-            // Highlight Pill
-            document.querySelectorAll('#weekday-pills button').forEach(b => {
-                b.className = b.className.replace('bg-brand-600 text-white border-brand-500 font-bold', 'bg-slate-800/80 text-slate-300 border-slate-700');
-            });
-            const activePill = document.getElementById(`pill-${dateStr}`);
-            if (activePill) {
-                activePill.className = 'px-3 py-1.5 rounded-xl text-center border shrink-0 transition bg-brand-600 text-white border-brand-500 font-bold';
-                activePill.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+        const DAYS_DATA = {
+            'Lunes': {
+                focus: 'Cardio HIIT + Menú A (Pollo & Arroz)',
+                menuKey: 'A',
+                workoutType: 'HIIT + Abdomen',
+                workoutDetails: [
+                    'Skipping (30 seg) + Talón al glúteo / Saltos tijera (30 seg c/u)',
+                    'Circuito Abdomen: Oblicuo lado a lado + Abdominal corto + Bicicleta (3 series)',
+                    'Burpees y Push up tríceps (fase excéntrica de 3 segundos)'
+                ]
+            },
+            'Martes': {
+                focus: 'Full Body Fuerza + Menú B (Vacuno & Fideos)',
+                menuKey: 'B',
+                workoutType: 'Full Body con Mancuernas',
+                workoutDetails: [
+                    'Plancha frontal (45s) y Plancha lateral (30s x lado) - 3 series',
+                    'Sentadilla sumo con mancuerna (3 series x 15 reps)',
+                    'Prensa de hombros con mancuernas (3 series x 12 reps)',
+                    'Puente glúteo con peso (3 series x 15 reps)',
+                    'Remo unilateral y Estocadas estáticas (3 series x 12 reps)'
+                ]
+            },
+            'Miércoles': {
+                focus: 'Descanso Activo / Elongación + Menú C (Atún & Papa)',
+                menuKey: 'C',
+                workoutType: 'Recuperación Activa',
+                workoutDetails: [
+                    'Elongación muscular general: 5 ejercicios de tren superior e inferior',
+                    '30 segundos de tensión por estiramiento (2 series por zona)',
+                    'Cumplir la meta de caminata diaria (>8.000 pasos)'
+                ]
+            },
+            'Jueves': {
+                focus: 'Full Body Fuerza + Menú D (Cerdo Magro & Choclo)',
+                menuKey: 'D',
+                workoutType: 'Full Body con Mancuernas',
+                workoutDetails: [
+                    'Plancha frontal (45s) y Plancha lateral (30s x lado) - 3 series',
+                    'Sentadilla sumo con mancuerna (3 series x 15 reps)',
+                    'Prensa de hombros con mancuernas (3 series x 12 reps)',
+                    'Puente glúteo con peso (3 series x 15 reps)',
+                    'Remo unilateral y Estocadas estáticas (3 series x 12 reps)'
+                ]
+            },
+            'Viernes': {
+                focus: 'Cardio HIIT + Menú A (Pollo & Arroz)',
+                menuKey: 'A',
+                workoutType: 'HIIT + Abdomen',
+                workoutDetails: [
+                    'Skipping (30 seg) + Talón al glúteo / Saltos tijera (30 seg c/u)',
+                    'Circuito Abdomen: Oblicuo lado a lado + Abdominal corto + Bicicleta (3 series)',
+                    'Burpees y Push up tríceps (fase excéntrica de 3 segundos)'
+                ]
+            },
+            'Sábado': {
+                focus: 'Full Body Fuerza + Menú E (Omelette & Comida Trampa)',
+                menuKey: 'E',
+                workoutType: 'Full Body con Mancuernas',
+                workoutDetails: [
+                    'Plancha frontal (45s) y Plancha lateral (30s x lado) - 3 series',
+                    'Sentadilla sumo con mancuerna (3 series x 15 reps)',
+                    'Prensa de hombros con mancuernas (3 series x 12 reps)',
+                    'Puente glúteo con peso (3 series x 15 reps)',
+                    'Remo unilateral y Estocadas estáticas (3 series x 12 reps)'
+                ]
+            },
+            'Domingo': {
+                focus: 'Descanso Activo + Menú B (Vacuno & Fideos)',
+                menuKey: 'B',
+                workoutType: 'Recuperación Activa',
+                workoutDetails: [
+                    'Paseo moderado / Caminata suave (>8.000 pasos)',
+                    'Sesión de estiramientos de 20 minutos'
+                ]
             }
+        };
 
-            // Format Title
-            const dateObj = new Date(dateStr + 'T00:00:00');
-            const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
-            const formatted = dateObj.toLocaleDateString('es-CL', options);
-            document.getElementById('current-selected-date-text').innerText = formatted.charAt(0).toUpperCase() + formatted.slice(1);
-
-            // Day Data
-            const dayInfo = septemberMap[dateStr] || { menu: 'A', workout: 'Cardio HIIT + Abdomen', workoutCode: 'hiit' };
-            const menuData = menus[dayInfo.menu];
-
-            // Render Menu Details
-            document.getElementById('daily-menu-badge').innerText = `MENÚ ${dayInfo.menu}`;
-            document.getElementById('daily-menu-title').innerText = menuData.name;
-
-            // Populate Meal Cards
-            document.getElementById('meal-1-desc').innerText = menuData.meal1;
-            document.getElementById('meal-1-raw-protein').innerText = `Crudo: ${menuData.meal1_raw}`;
-            document.getElementById('meal-1-cooked-protein').innerText = `Cocido: ${menuData.meal1_cooked}`;
-            document.getElementById('meal-1-carb').innerText = menuData.meal1_carb;
-
-            document.getElementById('meal-2-desc').innerText = menuData.meal2;
-            document.getElementById('meal-2-fruit').innerText = menuData.meal2_fruit;
-
-            document.getElementById('meal-3-desc').innerText = menuData.meal3;
-            document.getElementById('meal-3-cooked-protein').innerText = `Cocido: ${menuData.meal3_cooked}`;
-            document.getElementById('meal-3-carb').innerText = menuData.meal3_carb;
-            document.getElementById('meal-3-fat').innerText = menuData.meal3_fat;
-
-            // Workout Details
-            document.getElementById('workout-type-badge').innerText = dayInfo.workout;
-            let workoutHTML = '';
-            if (dayInfo.workoutCode === 'hiit') {
-                workoutHTML = `
-                    <div><strong class="text-amber-400">Circuito HIIT (Lunes/Viernes):</strong> Skipping, Talón al glúteo, Saltos tijera (30s c/u, 60s descanso activo).</div>
-                    <div><strong class="text-amber-400">Core:</strong> Abdominal oblicuo + Corto + Bicicleta (3 series x 30s).</div>
-                    <div><strong class="text-amber-400">Cierre:</strong> Push ups, Fondos banco, Planchas toque hombro y Burpees (bajada 3s).</div>
-                `;
-            } else if (dayInfo.workoutCode === 'fullbody') {
-                workoutHTML = `
-                    <div><strong class="text-brand-400">Rutina Full Body (Mar/Jue/Sáb):</strong></div>
-                    <div>• Plancha frontal y lateral: 3x45 seg</div>
-                    <div>• Sentadilla sumo con mancuerna: 3x15 reps</div>
-                    <div>• Prensa de hombros mancuernas: 3x12 reps</div>
-                    <div>• Puente glúteo con peso: 3x15 reps</div>
-                    <div>• Remo unilateral y estocadas: 3x12 por lado</div>
-                `;
-            } else {
-                workoutHTML = `
-                    <div><strong class="text-emerald-400">Descanso Activo / Elongación:</strong> Elige 5 ejercicios de estiramiento del tren superior o inferior. Sostén 30s por zona en tensión (2 series).</div>
-                `;
+        const MENUS_DATA = {
+            'A': {
+                name: 'Menú A: Pollo & Arroz',
+                lunch: '250g Pechuga de pollo cocida (~320g cruda) + 100g Arroz cocido (~40g crudo) + 120g Tomate + 50g Lechuga + 10g Aceite de oliva',
+                snack: '1 Plátano (60g) + 1 Yogurt Loncoleche Protein (200g)',
+                dinner: '250g Pechuga de pollo cocida + 100g Arroz cocido + 100g Pepino + 45g Palta (1/4 un.)'
+            },
+            'B': {
+                name: 'Menú B: Vacuno & Fideos',
+                lunch: '250g Posta negra/rosada cocida (~330g cruda) + 110g Fideos cocidos (~45g crudos) + 70g Apio + 50g Zanahoria + 10g Aceite de oliva',
+                snack: '1 Manzana chica (100g) + 200ml Leche descremada',
+                dinner: '250g Carne molida 5% cocida (~310g cruda) + 110g Fideos cocidos + 50g Espinaca + 45g Palta'
+            },
+            'C': {
+                name: 'Menú C: Atún al Agua & Papa',
+                lunch: '250g Atún al agua drenado (~2.5 latas) + 150g Papa cocida (~160g cruda) + 100g Brócoli al vapor + 10g Aceite de oliva',
+                snack: '100g Frutos rojos (arándanos/frutillas) + 1 Yogurt Loncoleche Protein',
+                dinner: '250g Pechuga de pavo o cerdo magro + 150g Papa cocida + 120g Tomate + 10g Aceite de oliva'
+            },
+            'D': {
+                name: 'Menú D: Cerdo Magro & Choclo',
+                lunch: '250g Pulpa de cerdo magra cocida (~330g cruda) + 160g Choclo cocido + 100g Zapallo italiano + 10g Aceite de oliva',
+                snack: '2 Mandarinas (120g) + 1 Yogurt Loncoleche Protein',
+                dinner: 'Omelette (3 huevos enteros + 3 claras) + 160g Choclo cocido + 120g Tomate + 45g Palta'
+            },
+            'E': {
+                name: 'Menú E: Omelette & Comida Trampa',
+                lunch: 'Omelette (3 huevos enteros + 3 claras) + 150g Papa cocida o 160g Choclo + Ensalada verde',
+                snack: '1 Plátano (60g) + 1 Yogurt Loncoleche Protein',
+                dinner: 'Comida Trampa Semanal (1 completo pequeño s/mayo o 1 trozo chico de pizza). Omitir carbohidrato en el almuerzo ese día.'
             }
-            document.getElementById('workout-day-details').innerHTML = workoutHTML;
+        };
 
-            // Restore Log State
-            const dayLog = userState.logs[dateStr] || { meals: [], workout: false };
-            document.getElementById('check-meal-1').checked = dayLog.meals.includes(1);
-            document.getElementById('check-meal-2').checked = dayLog.meals.includes(2);
-            document.getElementById('check-meal-3').checked = dayLog.meals.includes(3);
-            document.getElementById('check-workout').checked = dayLog.workout || false;
+        const SHOPPING_DATA = [
+            { category: 'Carnes y Proteínas', freq: 'weekly', name: 'Pechuga de Pollo', qty: '1.0 kg por semana' },
+            { category: 'Carnes y Proteínas', freq: 'weekly', name: 'Posta Negra / Rosada', qty: '0.5 kg por semana' },
+            { category: 'Carnes y Proteínas', freq: 'weekly', name: 'Carne Molida 5% Grasa', qty: '0.5 kg por semana' },
+            { category: 'Carnes y Proteínas', freq: 'weekly', name: 'Pulpa de Cerdo Magra / Pavo', qty: '0.8 kg por semana' },
+            { category: 'Carnes y Proteínas', freq: 'monthly', name: 'Atún al Agua', qty: '22 latas (mes)' },
+            { category: 'Carnes y Proteínas', freq: 'weekly', name: 'Huevos', qty: '1 docena por semana' },
+            { category: 'Carnes y Proteínas', freq: 'monthly', name: 'Claras de Huevo Líquidas', qty: '2 Litros (mes)' },
+            { category: 'Abarrotes y Carbos', freq: 'monthly', name: 'Arroz Blanco', qty: '1.0 kg (mes)' },
+            { category: 'Abarrotes y Carbos', freq: 'monthly', name: 'Fideos / Tallarines', qty: '1.0 kg (mes)' },
+            { category: 'Abarrotes y Carbos', freq: 'weekly', name: 'Papas Frescas', qty: '0.8 kg por semana' },
+            { category: 'Abarrotes y Carbos', freq: 'monthly', name: 'Choclo Congelado', qty: '2.5 kg (mes)' },
+            { category: 'Lácteos y Frutas', freq: 'monthly', name: 'Yogurt Loncoleche Protein', qty: '22 unidades (mes)' },
+            { category: 'Lácteos y Frutas', freq: 'monthly', name: 'Leche Descremada', qty: '8 cajitas 200ml (mes)' },
+            { category: 'Lácteos y Frutas', freq: 'weekly', name: 'Frutas (Plátanos, Manzanas, Mandarinas)', qty: '10-12 piezas por semana' },
+            { category: 'Verduras y Grasas', freq: 'weekly', name: 'Verduras Frescas (Tomates, Lechuga, Pepino)', qty: 'A gusto por semana' },
+            { category: 'Verduras y Grasas', freq: 'weekly', name: 'Paltas Medianas', qty: '3-4 unidades por semana' },
+            { category: 'Verduras y Grasas', freq: 'monthly', name: 'Aceite de Oliva Extra Virgen', qty: '1 Botella (1L)' }
+        ];
 
-            updateMealCardStyles();
-            updateMacroProgress();
-            saveState();
-        }
+        function switchTab(tabId) {
+            const tabs = ['daily', 'catalog', 'shopping', 'tracker'];
+            tabs.forEach(t => {
+                const panel = document.getElementById(`panel-${t}`);
+                const btn = document.getElementById(`tab-${t}`);
+                const mobBtn = document.getElementById(`mob-tab-${t}`);
 
-        function toggleMealLog(mealNum) {
-            const dateStr = userState.selectedDate;
-            if (!userState.logs[dateStr]) {
-                userState.logs[dateStr] = { meals: [], workout: false };
-            }
-
-            const meals = userState.logs[dateStr].meals;
-            const idx = meals.indexOf(mealNum);
-            if (idx > -1) {
-                meals.splice(idx, 1);
-            } else {
-                meals.push(mealNum);
-            }
-
-            saveState();
-            updateMealCardStyles();
-            updateMacroProgress();
-        }
-
-        function toggleWorkoutLog() {
-            const dateStr = userState.selectedDate;
-            if (!userState.logs[dateStr]) {
-                userState.logs[dateStr] = { meals: [], workout: false };
-            }
-
-            userState.logs[dateStr].workout = document.getElementById('check-workout').checked;
-            saveState();
-        }
-
-        function updateMealCardStyles() {
-            [1, 2, 3].forEach(num => {
-                const checked = document.getElementById(`check-meal-${num}`).checked;
-                const card = document.getElementById(`meal-card-${num}`);
-                if (checked) {
-                    card.classList.add('border-emerald-500/50', 'bg-emerald-950/30');
-                } else {
-                    card.classList.remove('border-emerald-500/50', 'bg-emerald-950/30');
+                if (panel) panel.classList.add('hidden');
+                if (btn) {
+                    btn.classList.remove('active');
+                    btn.classList.add('text-slate-300');
+                }
+                if (mobBtn) {
+                    mobBtn.classList.remove('text-sky-400');
+                    mobBtn.classList.add('text-slate-400');
                 }
             });
-        }
 
-        function updateMacroProgress() {
-            const dateStr = userState.selectedDate;
-            const log = userState.logs[dateStr] || { meals: [] };
+            const activePanel = document.getElementById(`panel-${tabId}`);
+            const activeBtn = document.getElementById(`tab-${tabId}`);
+            const activeMobBtn = document.getElementById(`mob-tab-${tabId}`);
 
-            let kcal = 0, prot = 0, carb = 0, fat = 0;
-
-            if (log.meals.includes(1)) { kcal += 620; prot += 55; carb += 65; fat += 15; }
-            if (log.meals.includes(2)) { kcal += 220; prot += 18; carb += 30; fat += 3; }
-            if (log.meals.includes(3)) { kcal += 620; prot += 55; carb += 65; fat += 15; }
-
-            const targetKcal = 1631, targetProt = 145, targetCarb = 166, targetFat = 43;
-
-            document.getElementById('progress-kcal-text').innerText = `${kcal} / ${targetKcal} kcal`;
-            document.getElementById('progress-prot-text').innerText = `${prot}g / ${targetProt}g`;
-            document.getElementById('progress-carb-text').innerText = `${carb}g / ${targetCarb}g`;
-            document.getElementById('progress-fat-text').innerText = `${fat}g / ${targetFat}g`;
-
-            document.getElementById('bar-kcal').style.width = `${Math.min(100, (kcal / targetKcal) * 100)}%`;
-            document.getElementById('bar-prot').style.width = `${Math.min(100, (prot / targetProt) * 100)}%`;
-            document.getElementById('bar-carb').style.width = `${Math.min(100, (carb / targetCarb) * 100)}%`;
-            document.getElementById('bar-fat').style.width = `${Math.min(100, (fat / targetFat) * 100)}%`;
-
-            const percent = Math.round((kcal / targetKcal) * 100);
-            document.getElementById('macro-percent-text').innerText = `${percent}%`;
-        }
-
-        // Render All Menus Catalog
-        function renderAllMenusCatalog() {
-            const container = document.getElementById('all-menus-container');
-            container.innerHTML = '';
-
-            Object.keys(menus).forEach(key => {
-                const m = menus[key];
-                const card = document.createElement('div');
-                card.className = 'bg-slate-950 border border-slate-800 rounded-xl p-3.5 space-y-2.5';
-                card.innerHTML = `
-                    <div class="flex items-center justify-between">
-                        <span class="text-xs font-black text-brand-400 bg-brand-500/10 px-2 py-0.5 rounded border border-brand-500/20">MENÚ ${key}</span>
-                        <span class="text-[10px] text-slate-500">1.631 kcal</span>
-                    </div>
-                    <h4 class="font-bold text-white text-sm">${m.name}</h4>
-                    <p class="text-xs text-slate-400">${m.subtitle}</p>
-                    <div class="text-xs text-slate-300 space-y-1.5 pt-1 border-t border-slate-800">
-                        <div><strong class="text-amber-400">Almuerzo:</strong> ${m.meal1}</div>
-                        <div><strong class="text-blue-400">Colación:</strong> ${m.meal2}</div>
-                        <div><strong class="text-emerald-400">Cena:</strong> ${m.meal3}</div>
-                    </div>
-                `;
-                container.appendChild(card);
-            });
-        }
-
-        // Calendar Month Grid
-        function renderCalendarMonth() {
-            const grid = document.getElementById('calendar-month-grid');
-            grid.innerHTML = '';
-
-            Object.keys(septemberMap).forEach(dateStr => {
-                const info = septemberMap[dateStr];
-                const dayNum = dateStr.split('-')[2];
-
-                const card = document.createElement('div');
-                card.className = `p-1.5 rounded-xl border text-center cursor-pointer transition ${info.cheat ? 'border-amber-500/50 bg-amber-500/10' : 'border-slate-800 bg-slate-950/60 hover:bg-slate-800'}`;
-                card.onclick = () => onDateSelect(dateStr);
-
-                card.innerHTML = `
-                    <div class="text-[9px] font-bold text-slate-500">${dayNum} Sep</div>
-                    <div class="text-xs font-black text-white">Menú ${info.menu}</div>
-                `;
-                grid.appendChild(card);
-            });
-        }
-
-        // Calculator Logic
-        function calculateRawCooked() {
-            const food = document.getElementById('calc-food-select').value;
-            const cookedGrams = parseInt(document.getElementById('calc-cooked-slider').value);
-            document.getElementById('calc-cooked-val').innerText = `${cookedGrams} g`;
-
-            let rawGrams = 0;
-            let note = "";
-
-            switch(food) {
-                case 'pollo':
-                    rawGrams = Math.round(cookedGrams / 0.78);
-                    note = "Pierde ~22% de agua en cocción";
-                    break;
-                case 'vacuno':
-                    rawGrams = Math.round(cookedGrams / 0.76);
-                    note = "Pierde ~24% de peso en sartén";
-                    break;
-                case 'molida':
-                    rawGrams = Math.round(cookedGrams / 0.80);
-                    note = "Cocinar a fuego medio sin aceite extra";
-                    break;
-                case 'arroz':
-                    rawGrams = Math.round(cookedGrams / 2.5);
-                    note = "Absorbe 2.5x su peso en agua";
-                    break;
-                case 'fideos':
-                    rawGrams = Math.round(cookedGrams / 2.4);
-                    note = "Absorbe 2.4x su peso en agua";
-                    break;
-                case 'papa':
-                    rawGrams = Math.round(cookedGrams / 0.95);
-                    note = "Hervir entera con cáscara";
-                    break;
-                case 'choclo':
-                    rawGrams = cookedGrams;
-                    note = "Peso congelado equivale al cocido";
-                    break;
+            if (activePanel) activePanel.classList.remove('hidden');
+            if (activeBtn) {
+                activeBtn.classList.add('active');
+                activeBtn.classList.remove('text-slate-300');
             }
-
-            document.getElementById('calc-result-raw').innerText = `~${rawGrams} g`;
-            document.getElementById('calc-result-note-raw').innerText = note;
-            document.getElementById('calc-result-cooked').innerText = `${cookedGrams} g`;
+            if (activeMobBtn) {
+                activeMobBtn.classList.add('text-sky-400');
+                activeMobBtn.classList.remove('text-slate-400');
+            }
         }
 
-        // Shopping List Logic
+        function renderDayPills() {
+            const container = document.getElementById('day-pills-container');
+            if (!container) return;
+
+            const days = ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado', 'Domingo'];
+            container.innerHTML = days.map(d => `
+                <button onclick="selectDay('${d}')" class="day-pill ${userState.selectedDay === d ? 'active' : 'bg-slate-800 text-slate-300'} px-4 py-2 rounded-lg text-xs font-semibold whitespace-nowrap transition-all border border-slate-700">
+                    ${d}
+                </button>
+            `).join('');
+        }
+
+        function selectDay(dayName) {
+            userState.selectedDay = dayName;
+            saveState();
+            renderDayPills();
+            renderDailySchedule();
+        }
+
+        function renderDailySchedule() {
+            const dayInfo = DAYS_DATA[userState.selectedDay] || DAYS_DATA['Lunes'];
+            const menuInfo = MENUS_DATA[dayInfo.menuKey] || MENUS_DATA['A'];
+
+            document.getElementById('selected-day-title').innerHTML = `<i class="fa-solid fa-calendar-week"></i> ${userState.selectedDay}`;
+            document.getElementById('selected-day-subtitle').innerText = `Enfoque: ${dayInfo.focus}`;
+
+            const logKey = `log_${userState.selectedDay}`;
+            const dayLogs = userState.logs[logKey] || {};
+
+            const container = document.getElementById('daily-schedule-timeline');
+            if (!container) return;
+
+            container.innerHTML = `
+                <!-- Item 1: Cardio Matutino -->
+                <div class="bg-slate-800 p-4 rounded-xl border border-slate-700 space-y-2">
+                    <div class="flex justify-between items-center">
+                        <span class="text-xs font-bold text-sky-400 uppercase tracking-wider">07:15 - 08:00 hrs • Cardio Matutino</span>
+                        <input type="checkbox" ${dayLogs.cardio ? 'checked' : ''} onchange="toggleDailyLog('${logKey}', 'cardio')" class="w-5 h-5 rounded accent-sky-500 cursor-pointer">
+                    </div>
+                    <h4 class="font-bold text-sm text-slate-100"><i class="fa-solid fa-bicycle text-sky-400 mr-1.5"></i> Salida en Bicicleta (Ciclovía)</h4>
+                    <p class="text-xs text-slate-400">Trayecto continuo a ritmo moderado (>100 lpm, ritmo conversacional). Meta: Cumplir >8.000 pasos / cardio activo diario.</p>
+                </div>
+
+                <!-- Item 2: Almuerzo -->
+                <div class="bg-slate-800 p-4 rounded-xl border border-slate-700 space-y-2">
+                    <div class="flex justify-between items-center">
+                        <span class="text-xs font-bold text-amber-400 uppercase tracking-wider">13:00 hrs • Almuerzo Pauta</span>
+                        <input type="checkbox" ${dayLogs.lunch ? 'checked' : ''} onchange="toggleDailyLog('${logKey}', 'lunch')" class="w-5 h-5 rounded accent-amber-500 cursor-pointer">
+                    </div>
+                    <h4 class="font-bold text-sm text-slate-100"><i class="fa-solid fa-utensils text-amber-400 mr-1.5"></i> ${menuInfo.name}</h4>
+                    <p class="text-xs text-slate-300 font-medium">${menuInfo.lunch}</p>
+                </div>
+
+                <!-- Item 3: Colación -->
+                <div class="bg-slate-800 p-4 rounded-xl border border-slate-700 space-y-2">
+                    <div class="flex justify-between items-center">
+                        <span class="text-xs font-bold text-emerald-400 uppercase tracking-wider">16:00 hrs • Colación Proteica</span>
+                        <input type="checkbox" ${dayLogs.snack ? 'checked' : ''} onchange="toggleDailyLog('${logKey}', 'snack')" class="w-5 h-5 rounded accent-emerald-500 cursor-pointer">
+                    </div>
+                    <h4 class="font-bold text-sm text-slate-100"><i class="fa-solid fa-apple-whole text-emerald-400 mr-1.5"></i> Recarga Proteica</h4>
+                    <p class="text-xs text-slate-300 font-medium">${menuInfo.snack}</p>
+                </div>
+
+                <!-- Item 4: Cena -->
+                <div class="bg-slate-800 p-4 rounded-xl border border-slate-700 space-y-2">
+                    <div class="flex justify-between items-center">
+                        <span class="text-xs font-bold text-indigo-400 uppercase tracking-wider">20:00 hrs • Cena Pauta</span>
+                        <input type="checkbox" ${dayLogs.dinner ? 'checked' : ''} onchange="toggleDailyLog('${logKey}', 'dinner')" class="w-5 h-5 rounded accent-indigo-500 cursor-pointer">
+                    </div>
+                    <h4 class="font-bold text-sm text-slate-100"><i class="fa-solid fa-bowl-food text-indigo-400 mr-1.5"></i> Cena de Recuperación</h4>
+                    <p class="text-xs text-slate-300 font-medium">${menuInfo.dinner}</p>
+                </div>
+
+                <!-- Item 5: Entrenamiento Nocturno -->
+                <div class="bg-slate-800 p-4 rounded-xl border border-slate-700 space-y-2">
+                    <div class="flex justify-between items-center">
+                        <span class="text-xs font-bold text-pink-400 uppercase tracking-wider">21:00 - 21:45 hrs • Entrenamiento NFT №1</span>
+                        <input type="checkbox" ${dayLogs.workout ? 'checked' : ''} onchange="toggleDailyLog('${logKey}', 'workout')" class="w-5 h-5 rounded accent-pink-500 cursor-pointer">
+                    </div>
+                    <h4 class="font-bold text-sm text-slate-100"><i class="fa-solid fa-dumbbell text-pink-400 mr-1.5"></i> ${dayInfo.workoutType}</h4>
+                    <ul class="text-xs text-slate-300 list-disc list-inside space-y-1">
+                        ${dayInfo.workoutDetails.map(w => `<li>${w}</li>`).join('')}
+                    </ul>
+                </div>
+            `;
+
+            updateDailyCompletionBadge(logKey);
+        }
+
+        function toggleDailyLog(logKey, itemField) {
+            if (!userState.logs[logKey]) {
+                userState.logs[logKey] = {};
+            }
+            userState.logs[logKey][itemField] = !userState.logs[logKey][itemField];
+            saveState();
+            updateDailyCompletionBadge(logKey);
+        }
+
+        function updateDailyCompletionBadge(logKey) {
+            const dayLogs = userState.logs[logKey] || {};
+            const fields = ['cardio', 'lunch', 'snack', 'dinner', 'workout'];
+            const completedCount = fields.filter(f => dayLogs[f]).length;
+
+            const badge = document.getElementById('daily-completion-badge');
+            if (badge) {
+                badge.innerText = `${completedCount} / 5 completado`;
+            }
+        }
+
+        function calculateRawCooked(source) {
+            const food = document.getElementById('calc-food').value;
+            const cookedInput = document.getElementById('calc-cooked');
+            const rawInput = document.getElementById('calc-raw');
+            const note = document.getElementById('calc-note');
+
+            const factors = {
+                pollo: { cookedToRaw: 1.28, note: '* El pollo pierde ~22% de agua durante la cocción.' },
+                vacuno: { cookedToRaw: 1.32, note: '* La carne de vacuno/cerdo pierde ~24% de peso.' },
+                molida: { cookedToRaw: 1.24, note: '* La carne molida pierde ~19% de jugos al sartén.' },
+                arroz: { cookedToRaw: 0.40, note: '* El arroz absorbe 2.5x su peso en agua.' },
+                fideos: { cookedToRaw: 0.41, note: '* Los fideos absorben 2.4x su peso en agua.' },
+                papas: { cookedToRaw: 1.07, note: '* La papa entera hervida retiene casi todo su peso.' },
+                choclo: { cookedToRaw: 1.00, note: '* El choclo desgranado mantiene su peso congelado/cocido.' }
+            };
+
+            const factorObj = factors[food] || factors.pollo;
+            if (note) note.innerText = factorObj.note;
+
+            if (source === 'raw') {
+                const rawVal = parseFloat(rawInput.value) || 0;
+                cookedInput.value = Math.round(rawVal / factorObj.cookedToRaw);
+            } else {
+                const cookedVal = parseFloat(cookedInput.value) || 0;
+                rawInput.value = Math.round(cookedVal * factorObj.cookedToRaw);
+            }
+        }
+
+        function renderAllMenusCatalog() {
+            const container = document.getElementById('menus-catalog-container');
+            if (!container) return;
+
+            container.innerHTML = Object.keys(MENUS_DATA).map(key => {
+                const m = MENUS_DATA[key];
+                return `
+                    <div class="bg-slate-800 p-5 rounded-xl border border-slate-700 space-y-3">
+                        <div class="flex justify-between items-center border-b border-slate-700 pb-2">
+                            <h4 class="font-bold text-sky-400 text-md">${m.name}</h4>
+                            <span class="text-xs bg-slate-700 text-slate-300 px-2 py-0.5 rounded">Plantilla ${key}</span>
+                        </div>
+                        <div class="text-xs space-y-2">
+                            <div><strong class="text-amber-400">Almuerzo:</strong> <span class="text-slate-300">${m.lunch}</span></div>
+                            <div><strong class="text-emerald-400">Colación:</strong> <span class="text-slate-300">${m.snack}</span></div>
+                            <div><strong class="text-indigo-400">Cena:</strong> <span class="text-slate-300">${m.dinner}</span></div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
         function renderShoppingList(filter) {
             const container = document.getElementById('shopping-list-container');
-            container.innerHTML = '';
+            if (!container) return;
 
-            shoppingItems.forEach(item => {
-                if (filter !== 'all' && item.cat !== filter) return;
+            ['all', 'weekly', 'monthly'].forEach(f => {
+                const btn = document.getElementById(`shop-filter-${f}`);
+                if (btn) {
+                    if (f === filter) {
+                        btn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-sky-600 text-white';
+                    } else {
+                        btn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-700 text-slate-300 hover:bg-slate-600';
+                    }
+                }
+            });
 
-                const isChecked = userState.shoppingChecked[item.id] || false;
+            const filtered = SHOPPING_DATA.filter(item => filter === 'all' || item.freq === filter);
 
-                const card = document.createElement('div');
-                card.className = `p-2.5 rounded-xl border flex items-center justify-between transition ${isChecked ? 'bg-slate-950/40 border-slate-800/80 opacity-50' : 'bg-slate-950 border-slate-800'}`;
-                
-                card.innerHTML = `
-                    <label class="flex items-center space-x-2.5 cursor-pointer text-xs">
-                        <input type="checkbox" ${isChecked ? 'checked' : ''} onchange="toggleShoppingItem('${item.id}')" class="w-4 h-4 rounded border-slate-700 bg-slate-800 text-emerald-500 focus:ring-emerald-500">
-                        <span class="${isChecked ? 'line-through text-slate-500' : 'text-slate-200 font-medium'}">${item.name}</span>
-                    </label>
-                    <div class="text-right shrink-0">
-                        <span class="text-xs font-bold text-emerald-400">${item.qty}</span>
-                        <span class="block text-[8px] text-slate-500 uppercase font-semibold">${item.freq}</span>
+            container.innerHTML = filtered.map((item, idx) => {
+                const key = `shop_${item.name}`;
+                const checked = userState.shoppingChecked[key] || false;
+                return `
+                    <div class="bg-slate-800 p-3 rounded-lg border border-slate-700 flex justify-between items-center">
+                        <div class="flex items-center gap-3">
+                            <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleShoppingItem('${key}')" class="w-4 h-4 rounded accent-sky-500 cursor-pointer">
+                            <div>
+                                <span class="text-xs font-bold text-slate-200 block ${checked ? 'line-through text-slate-500' : ''}">${item.name}</span>
+                                <span class="text-[11px] text-slate-400">${item.category} • ${item.qty}</span>
+                            </div>
+                        </div>
+                        <span class="text-[10px] px-2 py-0.5 rounded font-semibold ${item.freq === 'weekly' ? 'bg-amber-500/20 text-amber-300' : 'bg-sky-500/20 text-sky-300'}">
+                            ${item.freq === 'weekly' ? 'Semanal' : 'Mensual'}
+                        </span>
                     </div>
                 `;
-                container.appendChild(card);
-            });
+            }).join('');
         }
 
-        function filterShopping(cat) {
-            document.querySelectorAll('.shop-filter-btn').forEach(btn => {
-                btn.classList.remove('bg-brand-600', 'text-white');
-                btn.classList.add('text-slate-400');
-            });
-            document.getElementById(`shop-filter-${cat}`).classList.add('bg-brand-600', 'text-white');
-            renderShoppingList(cat);
-        }
-
-        function toggleShoppingItem(id) {
-            userState.shoppingChecked[id] = !userState.shoppingChecked[id];
+        function toggleShoppingItem(key) {
+            userState.shoppingChecked[key] = !userState.shoppingChecked[key];
             saveState();
+        }
+
+        function renderCalendarMonth() {
+            const container = document.getElementById('calendar-month-grid');
+            if (!container) return;
+
+            let html = '';
+            // September 2026 starts on Tuesday (offset 1 space)
+            html += `<div></div>`;
+
+            for (let day = 1; day <= 30; day++) {
+                const dayFormatted = day < 10 ? `0${day}` : `${day}`;
+                const dateKey = `2026-09-${dayFormatted}`;
+                const logData = userState.logs[dateKey] || {};
+                const completed = logData.completed || false;
+
+                html += `
+                    <button onclick="toggleMonthDay('${dateKey}')" class="p-2 rounded-lg border ${completed ? 'bg-emerald-950/60 border-emerald-500/50 text-emerald-300' : 'bg-slate-800 border-slate-700 text-slate-300'} text-xs text-center flex flex-col items-center justify-between h-14 hover:border-sky-500 transition-all">
+                        <span class="font-bold">${day}</span>
+                        <i class="fa-solid ${completed ? 'fa-circle-check text-emerald-400' : 'fa-circle text-slate-600'} text-sm"></i>
+                    </button>
+                `;
+            }
+
+            container.innerHTML = html;
+        }
+
+        function toggleMonthDay(dateKey) {
+            if (!userState.logs[dateKey]) {
+                userState.logs[dateKey] = {};
+            }
+            userState.logs[dateKey].completed = !userState.logs[dateKey].completed;
+            saveState();
+            renderCalendarMonth();
+        }
+
+        function clearAllProgress() {
+            userState.logs = {};
+            userState.shoppingChecked = {};
+            saveState();
+            renderDailySchedule();
             renderShoppingList('all');
+            renderCalendarMonth();
         }
 
-        // FatSecret Copy Helper
-        function copyToFatSecret() {
-            const dateStr = userState.selectedDate;
-            const dayInfo = septemberMap[dateStr] || { menu: 'A' };
-            const m = menus[dayInfo.menu];
-
-            const text = `Daniel Tagle - Menu ${dayInfo.menu} (${dateStr}):
-- Almuerzo: ${m.meal1_cooked}, ${m.meal1_carb}
-- Colacion: ${m.meal2}
-- Cena: ${m.meal3_cooked}, ${m.meal3_carb}`;
-
-            if (navigator.clipboard && window.isSecureContext) {
-                navigator.clipboard.writeText(text);
-            } else {
-                const textArea = document.createElement("textarea");
-                textArea.value = text;
-                document.body.appendChild(textArea);
-                textArea.select();
-                document.execCommand('copy');
-                document.body.removeChild(textArea);
-            }
-            alert('¡Menú copiado! Listo para pegar en FatSecret o Notas.');
-        }
-
-        // Local Storage
-        function saveState() {
-            localStorage.setItem('dt_fit_app_v2_state', JSON.stringify(userState));
-        }
-
-        function loadState() {
-            const saved = localStorage.getItem('dt_fit_app_v2_state');
-            if (saved) {
-                try { userState = JSON.parse(saved); } catch(e) {}
-            }
-        }
+        window.addEventListener('DOMContentLoaded', () => {
+            loadState();
+            renderDayPills();
+            renderDailySchedule();
+            renderAllMenusCatalog();
+            renderShoppingList('all');
+            renderCalendarMonth();
+            calculateRawCooked('cooked');
+        });
     </script>
 </body>
 </html>
